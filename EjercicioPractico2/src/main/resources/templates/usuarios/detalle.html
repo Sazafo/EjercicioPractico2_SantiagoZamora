@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/plantilla :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/plantilla :: navbar}"></header>
+
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-5">
+
+                    <h2 class="fw-bold mb-4">
+                        <i class="fa-solid fa-address-card me-2 text-primary"></i>
+                        Detalle del usuario
+                    </h2>
+
+                    <hr>
+
+
+                    <div class="row gy-4 mt-2">
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted">
+                                Nombre
+                            </small>
+
+                            <p class="fw-semibold fs-5"
+                               th:text="${usuario.nombre}">
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted">
+                                Correo
+                            </small>
+
+                            <p class="fw-semibold"
+                               th:text="${usuario.email}">
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted">
+                                Rol
+                            </small>
+
+                            <p>
+                                <span class="badge bg-primary-subtle text-primary"
+                                      th:text="${usuario.rol.nombre}">
+                                </span>
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted">
+                                Estado
+                            </small>
+
+                            <p>
+
+                                <span th:if="${usuario.activo}"
+                                      class="badge bg-success-subtle text-success">
+                                    Activo
+                                </span>
+
+                                <span th:unless="${usuario.activo}"
+                                      class="badge bg-secondary-subtle text-secondary">
+                                    Inactivo
+                                </span>
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted">
+                                Fecha de creación
+                            </small>
+
+                            <p th:text="${usuario.fechaCreacion}">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
+                        <a th:href="@{/usuarios/listado}"
+                           class="btn btn-light">
+
+                            Volver
+
+                        </a>
+
+                        <a th:href="@{/usuarios/editar/{id}(id=${usuario.id})}"
+                           class="btn btn-primary">
+
+                            <i class="fa-solid fa-pen me-2"></i>
+                            Editar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/plantilla :: footer}"></footer>
+
+</body>
+</html> 

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/plantilla :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/plantilla :: navbar}"></header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="container py-5">
+
+        <div class="hero-medicare p-5">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2">
+                        Plataforma de gestión médica
+                    </span>
+
+                    <h1 class="display-4 fw-bold mb-3">
+                        La atención médica,
+                        <span class="texto-destacado">mejor organizada.</span>
+                    </h1>
+
+                    <p class="lead text-muted mb-4">
+                        Administra citas, usuarios y permisos desde una plataforma
+                        clara, rápida y diseñada para facilitar el trabajo diario.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+
+                        <a th:href="@{/citas/listado}"
+                           class="btn btn-primary btn-lg">
+
+                            <i class="fa-solid fa-calendar-days me-2"></i>
+                            Ver citas
+
+                        </a>
+
+                        <a th:href="@{/consultas}"
+                           class="btn btn-outline-primary btn-lg">
+
+                            <i class="fa-solid fa-chart-line me-2"></i>
+                            Consultas
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5 text-center mt-5 mt-lg-0">
+
+                    <div class="icono-medico-principal">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACCESOS -->
+    <section class="container pb-5">
+
+        <div class="mb-4">
+
+            <h2 class="fw-bold">
+                Accesos rápidos
+            </h2>
+
+            <p class="text-muted">
+                Funciones principales de MediCare.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card tarjeta-modulo h-100 border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icono-modulo mb-3">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <h4 class="fw-bold">
+                            Citas médicas
+                        </h4>
+
+                        <p class="text-muted">
+                            Consulta, registra y administra las citas del centro médico.
+                        </p>
+
+                        <a th:href="@{/citas/listado}"
+                           class="btn btn-outline-primary">
+
+                            Gestionar citas
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card tarjeta-modulo h-100 border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icono-modulo mb-3">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <h4 class="fw-bold">
+                            Usuarios
+                        </h4>
+
+                        <p class="text-muted">
+                            Gestiona las personas registradas y sus datos de acceso.
+                        </p>
+
+                        <a th:href="@{/usuarios/listado}"
+                           class="btn btn-outline-primary">
+
+                            Ver usuarios
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card tarjeta-modulo h-100 border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icono-modulo mb-3">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+
+                        <h4 class="fw-bold">
+                            Roles y permisos
+                        </h4>
+
+                        <p class="text-muted">
+                            Administra los perfiles ADMIN, MEDICO y PACIENTE.
+                        </p>
+
+                        <a th:href="@{/roles/listado}"
+                           class="btn btn-outline-primary">
+
+                            Gestionar roles
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer th:replace="~{general/plantilla :: footer}"></footer>
+
+</body>
+</html>

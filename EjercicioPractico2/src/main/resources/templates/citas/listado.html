@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<head th:replace="~{general/plantilla :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/plantilla :: navbar}"></header>
+
+<main class="container py-5">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="fa-solid fa-calendar-check me-2 text-primary"></i>
+                Citas médicas
+            </h2>
+
+            <p class="text-muted mb-0">
+                Consulta y administra las citas registradas en MediCare.
+            </p>
+        </div>
+
+        <!-- SOLO ADMIN Y MEDICO -->
+        <a th:href="@{/citas/nueva}"
+           class="btn btn-primary"
+           sec:authorize="hasAnyRole('ROLE_ADMIN','ROLE_MEDICO')">
+
+            <i class="fa-solid fa-plus me-2"></i>
+            Nueva cita
+
+        </a>
+
+    </div>
+
+
+    <!-- TABLA -->
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-4">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Paciente</th>
+                            <th>Especialidad</th>
+                            <th>Fecha</th>
+                            <th>Costo</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="cita : ${citas}">
+
+                            <!-- ID -->
+                            <td th:text="${cita.id}"></td>
+
+
+                            <!-- PACIENTE -->
+                            <td>
+                                <span class="fw-semibold"
+                                      th:text="${cita.pacienteNombre}">
+                                </span>
+                            </td>
+
+
+                            <!-- ESPECIALIDAD -->
+                            <td th:text="${cita.especialidad}"></td>
+
+
+                            <!-- FECHA -->
+                            <td th:text="${cita.fecha}"></td>
+
+
+                            <!-- COSTO -->
+                            <td th:text="${#numbers.formatCurrency(cita.costo)}"></td>
+
+
+                            <!-- ESTADO -->
+                            <td>
+
+                                <span th:if="${cita.activa}"
+                                      class="badge bg-success-subtle text-success px-3 py-2">
+                                    Activa
+                                </span>
+
+                                <span th:unless="${cita.activa}"
+                                      class="badge bg-secondary-subtle text-secondary px-3 py-2">
+                                    Inactiva
+                                </span>
+
+                            </td>
+
+
+                            <!-- ACCIONES -->
+                            <td class="text-center">
+
+                                <!-- TODOS LOS ROLES PUEDEN VER -->
+                                <a th:href="@{/citas/detalle/{id}(id=${cita.id})}"
+                                   class="btn btn-sm btn-outline-info"
+                                   title="Ver detalle">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </a>
+
+
+                                <!-- SOLO ADMIN Y MEDICO -->
+                                <a th:href="@{/citas/editar/{id}(id=${cita.id})}"
+                                   class="btn btn-sm btn-outline-warning"
+                                   title="Editar"
+                                   sec:authorize="hasAnyRole('ROLE_ADMIN','ROLE_MEDICO')">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </a>
+
+
+                                <!-- SOLO ADMIN Y MEDICO -->
+                                <a th:href="@{/citas/eliminar/{id}(id=${cita.id})}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   title="Eliminar"
+                                   sec:authorize="hasAnyRole('ROLE_ADMIN','ROLE_MEDICO')"
+                                   onclick="return confirm('¿Desea eliminar esta cita médica?');">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- SIN REGISTROS -->
+                        <tr th:if="${#lists.isEmpty(citas)}">
+
+                            <td colspan="7"
+                                class="text-center text-muted py-5">
+
+                                <i class="fa-regular fa-calendar-xmark fa-2x mb-3"></i>
+
+                                <p class="mb-0">
+                                    No hay citas médicas registradas.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer th:replace="~{general/plantilla :: footer}"></footer>
+
+</body>
+</html>

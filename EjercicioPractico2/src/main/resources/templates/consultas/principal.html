@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/plantilla :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/plantilla :: navbar}"></header>
+
+<main class="container py-5">
+
+    <div class="mb-5">
+
+        <h2 class="fw-bold mb-1">
+            <i class="fa-solid fa-magnifying-glass-chart me-2 text-primary"></i>
+            Consultas médicas
+        </h2>
+
+        <p class="text-muted">
+            Filtra la información de las citas según diferentes criterios.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- ESTADO -->
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="fa-solid fa-toggle-on me-2 text-primary"></i>
+                        Por estado
+                    </h5>
+
+                    <form th:action="@{/consultas/estado}"
+                          method="get">
+
+                        <label class="form-label">
+                            Estado de la cita
+                        </label>
+
+                        <select name="activa"
+                                class="form-select mb-3"
+                                required>
+
+                            <option value="true">
+                                Activas
+                            </option>
+
+                            <option value="false">
+                                Inactivas
+                            </option>
+
+                        </select>
+
+                        <button class="btn btn-primary w-100">
+                            Consultar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RANGO DE FECHAS -->
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="fa-solid fa-calendar-days me-2 text-primary"></i>
+                        Por rango de fechas
+                    </h5>
+
+                    <form th:action="@{/consultas/fechas}"
+                          method="get">
+
+                        <label class="form-label">
+                            Fecha inicial
+                        </label>
+
+                        <input type="date"
+                               name="fechaInicio"
+                               class="form-control mb-3"
+                               required>
+
+                        <label class="form-label">
+                            Fecha final
+                        </label>
+
+                        <input type="date"
+                               name="fechaFin"
+                               class="form-control mb-3"
+                               required>
+
+                        <button class="btn btn-primary w-100">
+                            Consultar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ESPECIALIDAD -->
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="fa-solid fa-stethoscope me-2 text-primary"></i>
+                        Por especialidad
+                    </h5>
+
+                    <form th:action="@{/consultas/especialidad}"
+                          method="get">
+
+                        <label class="form-label">
+                            Especialidad
+                        </label>
+
+                        <input type="text"
+                               name="especialidad"
+                               class="form-control mb-3"
+                               placeholder="Ej. cardio"
+                               required>
+
+                        <button class="btn btn-primary w-100">
+                            Consultar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULTADOS -->
+
+    <div th:if="${resultados != null}"
+         class="mt-5">
+
+        <h3 class="fw-bold mb-4"
+            th:text="${tituloConsulta}">
+            Resultados
+        </h3>
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body p-4">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Especialidad</th>
+                                <th>Fecha</th>
+                                <th>Costo</th>
+                                <th>Estado</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="cita : ${resultados}">
+
+                                <td th:text="${cita.pacienteNombre}"></td>
+
+                                <td th:text="${cita.especialidad}"></td>
+
+                                <td th:text="${cita.fecha}"></td>
+
+                                <td th:text="${#numbers.formatCurrency(cita.costo)}"></td>
+
+                                <td>
+
+                                    <span th:if="${cita.activa}"
+                                          class="badge bg-success-subtle text-success">
+                                        Activa
+                                    </span>
+
+                                    <span th:unless="${cita.activa}"
+                                          class="badge bg-secondary-subtle text-secondary">
+                                        Inactiva
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(resultados)}">
+
+                                <td colspan="5"
+                                    class="text-center text-muted py-4">
+
+                                    No se encontraron resultados.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/plantilla :: footer}"></footer>
+
+</body>
+</html>

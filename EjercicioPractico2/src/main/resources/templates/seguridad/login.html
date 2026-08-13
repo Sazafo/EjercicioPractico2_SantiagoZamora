@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/plantilla :: head}"></head>
+
+<body>
+
+<main class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+    <div class="row justify-content-center w-100">
+
+        <div class="col-md-6 col-lg-5">
+
+            <!-- ENCABEZADO -->
+            <div class="text-center mb-4">
+
+                <div class="icono-modulo mx-auto mb-3">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <h2 class="fw-bold">
+                    Acceso a MediCare
+                </h2>
+
+                <p class="text-muted">
+                    Ingresa tus credenciales para continuar.
+                </p>
+
+            </div>
+
+
+            <!-- TARJETA LOGIN -->
+            <div class="card border-0 shadow rounded-4">
+
+                <div class="card-body p-5">
+
+
+                    <!-- ERROR DE LOGIN -->
+                    <div th:if="${param.error}"
+                         class="alert alert-danger">
+
+                        <i class="fa-solid fa-circle-exclamation me-2"></i>
+                        Correo o contraseña incorrectos.
+
+                    </div>
+
+
+                    <!-- LOGOUT CORRECTO -->
+                    <div th:if="${param.logout}"
+                         class="alert alert-success">
+
+                        <i class="fa-solid fa-circle-check me-2"></i>
+                        Sesión cerrada correctamente.
+
+                    </div>
+
+
+                    <!-- REGISTRO CORRECTO -->
+                    <div th:if="${param.registro}"
+                         class="alert alert-success">
+
+                        <i class="fa-solid fa-user-check me-2"></i>
+                        Cuenta creada correctamente. Ya puedes iniciar sesión.
+
+                    </div>
+
+
+                    <!-- FORMULARIO LOGIN -->
+                    <form th:action="@{/login}"
+                          method="post">
+
+
+                        <!-- CORREO -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Correo electrónico
+                            </label>
+
+                            <div class="input-group input-group-lg">
+
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+
+                                <input type="email"
+                                       name="email"
+                                       class="form-control"
+                                       placeholder="usuario@medicare.com"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONTRASEÑA -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Contraseña
+                            </label>
+
+                            <div class="input-group input-group-lg">
+
+                                <span class="input-group-text">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+
+                                <input type="password"
+                                       name="password"
+                                       class="form-control"
+                                       placeholder="Ingresa tu contraseña"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTÓN LOGIN -->
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                            Iniciar sesión
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- SEPARADOR -->
+                    <div class="text-center my-4">
+
+                        <span class="text-muted">
+                            ¿No tienes una cuenta?
+                        </span>
+
+                    </div>
+
+
+                    <!-- REGISTRO -->
+                    <a th:href="@{/registro}"
+                       class="btn btn-outline-primary btn-lg w-100">
+
+                        <i class="fa-solid fa-user-plus me-2"></i>
+                        Crear cuenta
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- VOLVER -->
+            <div class="text-center mt-4">
+
+                <a th:href="@{/}"
+                   class="text-decoration-none">
+
+                    <i class="fa-solid fa-arrow-left me-1"></i>
+                    Volver al inicio
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
